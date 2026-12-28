@@ -13,6 +13,7 @@
   <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-0D9488" alt="License: MIT" /></a>
   <a href="https://github.com/logismikolabs"><img src="https://img.shields.io/badge/by-Logismiko_Labs-0B1220?logo=github&logoColor=2DD4BF" alt="by Logismiko Labs" /></a>
   <a href="https://github.com/logismikolabs/localecheck/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/logismikolabs/localecheck/ci.yml?branch=main" alt="CI" /></a>
+  <a href="https://www.npmjs.com/package/@logismikolabs/localecheck"><img src="https://img.shields.io/npm/v/@logismikolabs/localecheck?label=npm" alt="npm version" /></a>
   <a href="https://github.com/logismikolabs/localecheck/releases"><img src="https://img.shields.io/github/v/release/logismikolabs/localecheck" alt="Latest release" /></a>
 </p>
 
@@ -108,6 +109,7 @@ The command exits `1` when any error-level finding exists. Pass `--fail-on warni
 
 - `{{name}}` (mustache)
 - `{name}` (single braces with a letter or underscore start)
+- ICU argument placeholders such as `{count, plural, ...}` and `{gender, select, ...}`, compared by argument name
 - `%s`, `%d`, `%i`, `%f`, optional flags and width, and positional forms such as `%1$s`
 
 Pseudo-localisation accents every letter, expands vowels, wraps strings in `⟦ ... ⟧`, and preserves placeholders so the pseudo catalog still interpolates.
@@ -129,8 +131,7 @@ Exports: `flattenLocale`, `unflattenLocale`, `sortNestedKeys`, `extractPlacehold
 
 - Catalogs are JSON only. YAML, `.po`, `.xliff`, or ICU message format files are not parsed.
 - Source scanning finds literal `t('key')`, `t("key")`, `t(\`key\`)`, and member calls such as `i18n.t('key')`. Dynamic keys, keys built by concatenation, and other APIs are not traced; an `unused-key` warning may be a false positive for those.
-- Placeholder checks compare sets, not order, so a rearranged sentence that keeps every placeholder passes.
-- Plural categories and pluralisation rules are not validated.
+- Placeholder checks compare sets, not order, so a rearranged sentence that keeps every placeholder passes. ICU plural and select messages are compared by their argument name; plural categories, branch bodies, and pluralisation rules are not validated.
 - Pseudo-localisation is intended for layout checks, not for human reading.
 
 ## Ecosystem

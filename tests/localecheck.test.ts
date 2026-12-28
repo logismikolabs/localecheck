@@ -49,6 +49,22 @@ describe('placeholders', () => {
     expect(samePlaceholders(['{a}', '{b}'], ['{a}', '{b}'])).toBe(true);
     expect(samePlaceholders(['{a}'], ['{b}'])).toBe(false);
   });
+
+  it('recognises ICU plural and select argument names', () => {
+    expect(extractPlaceholders('{count, plural, one {# book} other {# books}}')).toEqual(['{count}']);
+    expect(extractPlaceholders('{gender, select, female {She} other {They}}')).toEqual(['{gender}']);
+    expect(extractPlaceholders('Hi {name}, {count, plural, one {# item} other {# items}} for {team}')).toEqual([
+      '{count}',
+      '{name}',
+      '{team}',
+    ]);
+    expect(
+      samePlaceholders(
+        extractPlaceholders('{count, plural, one {# item} other {# items}}'),
+        extractPlaceholders('{total, plural, one {# item} other {# items}}'),
+      ),
+    ).toBe(false);
+  });
 });
 
 describe('comparison', () => {

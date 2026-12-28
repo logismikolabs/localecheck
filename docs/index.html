@@ -80,7 +80,7 @@
           </article>
           <article class="feature-card">
             <h3>Placeholder Drift</h3>
-            <p>Compares mustache (<code>{{name}}</code>), single-brace (<code>{name}</code>), and printf (<code>%s</code>, <code>%d</code>, <code>%1$s</code>) placeholders.</p>
+            <p>Compares mustache (<code>{{name}}</code>), single-brace (<code>{name}</code>), ICU argument names (<code>{count, plural, ...}</code>), and printf (<code>%s</code>, <code>%d</code>, <code>%1$s</code>) placeholders.</p>
           </article>
           <article class="feature-card">
             <h3>Source Scanning</h3>
@@ -161,8 +161,8 @@ const findings = compareLocales('en', base, 'fr', flattenLocale({ title: 'Bonjou
 const pseudo = pseudoLocalize('Hello {name}');</code></pre>
         </div>
         <p>
-          Catalogs are JSON only, source scanning follows literal <code>t()</code> calls, and plural
-          rules are not validated. Limits and the placeholder reference are documented in the
+          Catalogs are JSON only, source scanning follows literal <code>t()</code> calls, and ICU plural
+          branches and plural rules are not validated. Limits and the placeholder reference are documented in the
           <a href="https://github.com/logismikolabs/localecheck#readme">README</a>.
         </p>
       </div>
