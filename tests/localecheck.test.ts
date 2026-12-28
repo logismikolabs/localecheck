@@ -36,7 +36,7 @@ describe('catalogs', () => {
 
 describe('placeholders', () => {
   it('extracts mustache, brace and printf placeholders', () => {
-    expect(extractPlaceholders('Hello {{name}}, you have {count} new items (%d)')).toEqual(['%d', '{{name}}', '{count}']);
+    expect(extractPlaceholders('Hello {{name}}, you have {count} new items (%d)')).toEqual(['%d', '{count}', '{{name}}']);
     expect(extractPlaceholders('%1$s moved to %2$s')).toEqual(['%1$s', '%2$s']);
   });
 
