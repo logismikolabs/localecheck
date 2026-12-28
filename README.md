@@ -39,10 +39,16 @@
 
 ## Installation
 
-Install directly from the latest GitHub Release (no npm registry or auth required):
+Install from npm:
 
 ```bash
-npm install https://github.com/logismikolabs/localecheck/releases/download/v0.1.0/localecheck-0.1.0.tgz
+npm install -D @logismikolabs/localecheck
+```
+
+Or run it without installing it first:
+
+```bash
+npx @logismikolabs/localecheck --help
 ```
 
 Or run directly from source:
@@ -56,6 +62,16 @@ node dist/cli.js --help
 ```
 
 The package publishes a `localecheck` bin when installed.
+
+## GitHub Actions
+
+```yaml
+- uses: logismikolabs/localecheck@v0.1.0
+  with:
+    args: check --locales ./locales --base en --report localecheck-report.md
+```
+
+`args` is passed straight to the `localecheck` CLI, and `version` selects the npm release to run (default `latest`).
 
 ## Quick start
 
@@ -99,7 +115,7 @@ Pseudo-localisation accents every letter, expands vowels, wraps strings in `⟦ 
 ## Library
 
 ```ts
-import { flattenLocale, compareLocales, pseudoLocalize } from 'localecheck';
+import { flattenLocale, compareLocales, pseudoLocalize } from '@logismikolabs/localecheck';
 
 const base = flattenLocale({ title: 'Hello {name}' });
 const fr = flattenLocale({ title: 'Bonjour {nom}' });

@@ -57,7 +57,7 @@
             <a class="btn btn-ghost" href="https://github.com/logismikolabs/localecheck">View Source</a>
           </div>
           <div class="install-box">
-            <code id="install-cmd">npm install https://github.com/logismikolabs/localecheck/releases/download/v0.1.0/localecheck-0.1.0.tgz</code>
+            <code id="install-cmd">npm install -D @logismikolabs/localecheck</code>
             <button class="copy-btn" type="button" onclick="copyInstall()">Copy</button>
           </div>
         </div>
@@ -154,7 +154,7 @@ node dist/cli.js pseudo --locales ./locales --base en --out ./locales/pseudo.jso
             <span>TypeScript</span>
             <span>API</span>
           </div>
-          <pre><code>import { flattenLocale, compareLocales, pseudoLocalize } from 'localecheck';
+          <pre><code>import { flattenLocale, compareLocales, pseudoLocalize } from '@logismikolabs/localecheck';
 
 const base = flattenLocale({ title: 'Hello {name}' });
 const findings = compareLocales('en', base, 'fr', flattenLocale({ title: 'Bonjour {nom}' }));

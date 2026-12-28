@@ -1,5 +1,8 @@
 {
-  "name": "localecheck",
+  "name": "@logismikolabs/localecheck",
+  "publishConfig": {
+    "access": "public"
+  },
   "version": "0.1.0",
   "description": "Internationalisation QA for translation catalogs: missing and extra keys, placeholder mismatches, untranslated strings, source key usage, and pseudo-localisation.",
   "type": "module",

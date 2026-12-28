@@ -1,0 +1,23 @@
+name: 'localecheck'
+description: 'Internationalisation QA for translation catalogs: missing keys, placeholder drift, untranslated strings and pseudo-localisation'
+author: 'Logismiko Labs'
+branding:
+  icon: 'globe'
+  color: 'teal'
+
+inputs:
+  args:
+    description: 'Arguments passed to the localecheck CLI'
+    required: false
+    default: 'check'
+  version:
+    description: 'Version of @logismikolabs/localecheck to run'
+    required: false
+    default: 'latest'
+
+runs:
+  using: 'composite'
+  steps:
+    - name: Run localecheck
+      shell: bash
+      run: npx --yes @logismikolabs/localecheck@${{ inputs.version }} ${{ inputs.args }}

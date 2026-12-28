@@ -9,7 +9,7 @@
 
 ## Install
 
-npm install https://github.com/logismikolabs/localecheck/releases/download/v0.1.0/localecheck-0.1.0.tgz
+npm install -D @logismikolabs/localecheck
 
 ## Quick CLI Usage
 
