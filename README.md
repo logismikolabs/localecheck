@@ -1,6 +1,27 @@
+<p align="center">
+  <img src="./assets/social-preview.svg" alt="localecheck by Logismiko Labs: translation catalog QA and pseudo-localisation" width="100%" />
+</p>
+
 # localecheck
 
 > Internationalisation QA for translation catalogs: missing and extra keys, placeholder mismatches, untranslated strings, source key usage, and pseudo-localisation.
+
+<p align="center">
+  <img src="https://img.shields.io/badge/TypeScript-7.0-3178C6?logo=typescript&logoColor=white" alt="TypeScript 7.0" />
+  <img src="https://img.shields.io/badge/Dependencies-0-0D9488" alt="Zero dependencies" />
+  <img src="https://img.shields.io/badge/Node.js-%E2%89%A520-339933?logo=node.js&logoColor=white" alt="Node.js >= 20" />
+  <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-0D9488" alt="License: MIT" /></a>
+  <a href="https://github.com/logismikolabs"><img src="https://img.shields.io/badge/by-Logismiko_Labs-0B1220?logo=github&logoColor=2DD4BF" alt="by Logismiko Labs" /></a>
+  <a href="https://github.com/logismikolabs/localecheck/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/logismikolabs/localecheck/ci.yml?branch=main" alt="CI" /></a>
+  <a href="https://github.com/logismikolabs/localecheck/releases"><img src="https://img.shields.io/github/v/release/logismikolabs/localecheck" alt="Latest release" /></a>
+</p>
+
+<p align="center">
+  <a href="https://logismikolabs.github.io/localecheck/"><img src="https://img.shields.io/badge/Documentation-334155?style=for-the-badge" alt="Documentation" /></a>
+  <a href="#quick-start"><img src="https://img.shields.io/badge/Quick_Start-0F766E?style=for-the-badge" alt="Quick Start" /></a>
+  <a href="#what-it-checks"><img src="https://img.shields.io/badge/Rules-334155?style=for-the-badge" alt="Rules" /></a>
+  <a href="#library"><img src="https://img.shields.io/badge/Library-334155?style=for-the-badge" alt="Library" /></a>
+</p>
 
 `localecheck` is a dependency-free TypeScript CLI and library that keeps `<locale>.json` catalogs in sync. Point it at a directory of JSON catalogs and a base locale; it reports missing keys, empty values, extra keys, placeholder drift, and untranslated strings. Optionally scan your source for `t('key')` calls to find unknown and unused keys, and generate a pseudo-localised catalog to test layout overflow.
 
@@ -16,7 +37,15 @@
 | `untranslated` | warning | A target value is identical to the base value |
 | `unused-key` | warning | With `--unused`: a base key was not found in the scanned source |
 
-## Install and run from source
+## Installation
+
+Install directly from the latest GitHub Release (no npm registry or auth required):
+
+```bash
+npm install https://github.com/logismikolabs/localecheck/releases/download/v0.1.0/localecheck-0.1.0.tgz
+```
+
+Or run directly from source:
 
 ```bash
 git clone https://github.com/logismikolabs/localecheck.git
@@ -88,6 +117,12 @@ Exports: `flattenLocale`, `unflattenLocale`, `sortNestedKeys`, `extractPlacehold
 - Plural categories and pluralisation rules are not validated.
 - Pseudo-localisation is intended for layout checks, not for human reading.
 
+## Ecosystem
+
+- [Documentation site](https://logismikolabs.github.io/localecheck/): features, workflow, and quick start.
+- [Logismiko Labs](https://github.com/logismikolabs): the other open-source tools and standards from this studio.
+- Writing: [all engineering notes](https://logismikolabs.com/writing/), including the web application practice behind this tool.
+
 ## Development
 
 ```bash
@@ -97,6 +132,21 @@ npm run build
 npm test
 ```
 
+## Changelog
+
+See [CHANGELOG.md](./CHANGELOG.md) for release history.
+
 ## License
 
-[MIT](./LICENSE) Copyright (c) 2026 [logismikolabs](https://github.com/logismikolabs)
+MIT © [logismikolabs](https://github.com/logismikolabs)
+
+---
+
+<p align="center">
+  <a href="https://github.com/logismikolabs">
+    <img src="./assets/logismikolabs.jpg" alt="Logismiko Labs: Measured tools for shipping software." width="560" />
+  </a>
+</p>
+<p align="center">
+  Built and maintained by <a href="https://github.com/logismikolabs"><strong>Logismiko Labs</strong></a> · <a href="mailto:logismikolabs@gmail.com">logismikolabs@gmail.com</a>
+</p>

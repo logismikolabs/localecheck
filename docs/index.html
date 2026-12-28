@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>localecheck: Translation Catalog QA and Pseudo-Localisation | Logismiko Labs</title>
+  <meta name="description" content="Internationalisation QA for translation catalogs: missing and extra keys, placeholder mismatches, untranslated strings, source key usage, and pseudo-localisation." />
+  <meta name="author" content="Logismiko Labs" />
+  <meta name="theme-color" content="#080d17" />
+  <link rel="canonical" href="https://logismikolabs.github.io/localecheck/" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="localecheck: Logismiko Labs" />
+  <meta property="og:title" content="localecheck: Translation Catalog QA and Pseudo-Localisation" />
+  <meta property="og:description" content="Compare translation catalogs, catch placeholder drift, scan source keys, and build a pseudo locale." />
+  <meta property="og:url" content="https://logismikolabs.github.io/localecheck/" />
+  <meta property="og:image" content="https://logismikolabs.github.io/localecheck/assets/social-preview.svg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="localecheck: Translation Catalog QA and Pseudo-Localisation" />
+  <meta name="twitter:description" content="Compare translation catalogs, catch placeholder drift, scan source keys, and build a pseudo locale." />
+  <meta name="twitter:image" content="https://logismikolabs.github.io/localecheck/assets/social-preview.svg" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container nav-row">
+      <a class="brand" href="#">
+        <img src="./favicon.svg" alt="" width="26" height="26" />
+        <span>localecheck</span>
+        <span class="brand-pill">v0.1.0</span>
+      </a>
+      <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Toggle navigation menu"><label for="nav-toggle" class="nav-toggle-btn">Menu</label>
+      <nav class="nav-links">
+        <a href="#features">Features</a>
+        <a href="#workflow">Workflow</a>
+        <a href="#usage">Usage</a>
+        <a href="https://logismikolabs.github.io/">Logismiko Labs</a>
+        <a href="https://github.com/logismikolabs/localecheck">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">Logismiko Labs · Open Source</div>
+          <h1>Translations that keep their placeholders.</h1>
+          <p class="lead">
+            Compares translation catalogs against a base locale, catches placeholder drift, scans
+            source key usage, and generates a pseudo-localised catalog for layout checks.
+          </p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="#usage">Quick Start</a>
+            <a class="btn btn-ghost" href="https://github.com/logismikolabs/localecheck/releases">Releases</a>
+            <a class="btn btn-ghost" href="https://github.com/logismikolabs/localecheck">View Source</a>
+          </div>
+          <div class="install-box">
+            <code id="install-cmd">npm install https://github.com/logismikolabs/localecheck/releases/download/v0.1.0/localecheck-0.1.0.tgz</code>
+            <button class="copy-btn" type="button" onclick="copyInstall()">Copy</button>
+          </div>
+        </div>
+        <div class="hero-card">
+          <img src="../assets/social-preview.svg" alt="localecheck by Logismiko Labs: translation catalog QA and pseudo-localisation" />
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2>What It Checks</h2>
+          <p>Seven rules across catalogs and source code, with no dependencies to audit.</p>
+        </div>
+        <div class="feature-grid">
+          <article class="feature-card">
+            <h3>Catalog Comparison</h3>
+            <p>Missing keys, empty values, untranslated strings, and extra keys, reported per locale against the base.</p>
+          </article>
+          <article class="feature-card">
+            <h3>Placeholder Drift</h3>
+            <p>Compares mustache (<code>{{name}}</code>), single-brace (<code>{name}</code>), and printf (<code>%s</code>, <code>%d</code>, <code>%1$s</code>) placeholders.</p>
+          </article>
+          <article class="feature-card">
+            <h3>Source Scanning</h3>
+            <p>Finds literal <code>t('key')</code> calls, reports unknown keys, and optionally reports base keys the source never uses.</p>
+          </article>
+          <article class="feature-card">
+            <h3>Pseudo-Localisation</h3>
+            <p>Accents every letter, expands vowels, wraps strings, and preserves placeholders so the pseudo catalog still interpolates.</p>
+          </article>
+          <article class="feature-card">
+            <h3>Reports</h3>
+            <p>Terminal summary, Markdown report, JSON results, and configurable <code>--fail-on</code>.</p>
+          </article>
+          <article class="feature-card">
+            <h3>Zero Dependencies</h3>
+            <p>Pure TypeScript on Node.js built-ins, with tests that need no browser or network.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="workflow" class="section section-muted">
+      <div class="container">
+        <div class="section-header">
+          <h2>How It Works</h2>
+          <p>Catalogs in, findings and a pseudo locale out.</p>
+        </div>
+        <div class="pipe">
+          <article class="pipe-step">
+            <span class="pipe-num">Step 1</span>
+            <h3>Load catalogs</h3>
+            <p>Flat or nested JSON files are flattened, including arrays, to dot-separated keys.</p>
+          </article>
+          <article class="pipe-step">
+            <span class="pipe-num">Step 2</span>
+            <h3>Compare</h3>
+            <p>Each target locale is compared with the base for missing keys, placeholders, and more.</p>
+          </article>
+          <article class="pipe-step">
+            <span class="pipe-num">Step 3</span>
+            <h3>Scan source</h3>
+            <p>Literal <code>t()</code> calls are matched to the base catalog.</p>
+          </article>
+          <article class="pipe-step">
+            <span class="pipe-num">Step 4</span>
+            <h3>Pseudo locale</h3>
+            <p>A pseudo catalog built from the base gives layout tests strings that are longer and still valid.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="usage" class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2>Quick Start</h2>
+          <p>Run the check against the locale directory, then generate a pseudo locale if you need one.</p>
+        </div>
+        <div class="code-card">
+          <div class="code-head">
+            <span>Shell</span>
+            <span>CLI</span>
+          </div>
+          <pre><code>npm install
+npm run build
+node dist/cli.js check --locales ./locales --base en --source src/app.ts --report localecheck-report.md
+node dist/cli.js pseudo --locales ./locales --base en --out ./locales/pseudo.json</code></pre>
+        </div>
+        <div class="code-card">
+          <div class="code-head">
+            <span>TypeScript</span>
+            <span>API</span>
+          </div>
+          <pre><code>import { flattenLocale, compareLocales, pseudoLocalize } from 'localecheck';
+
+const base = flattenLocale({ title: 'Hello {name}' });
+const findings = compareLocales('en', base, 'fr', flattenLocale({ title: 'Bonjour {nom}' }));
+const pseudo = pseudoLocalize('Hello {name}');</code></pre>
+        </div>
+        <p>
+          Catalogs are JSON only, source scanning follows literal <code>t()</code> calls, and plural
+          rules are not validated. Limits and the placeholder reference are documented in the
+          <a href="https://github.com/logismikolabs/localecheck#readme">README</a>.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <div>
+        <strong>localecheck</strong> by <a href="https://logismikolabs.github.io/">Logismiko Labs</a> · MIT License
+      </div>
+      <div>
+        <a href="./llms.txt">llms.txt</a> ·
+        <a href="https://github.com/logismikolabs/localecheck">GitHub</a> ·
+        <a href="https://github.com/logismikolabs/localecheck/releases">Releases</a> ·
+        <a href="mailto:logismikolabs@gmail.com">logismikolabs@gmail.com</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function copyInstall() {
+      const text = document.getElementById('install-cmd').textContent;
+      navigator.clipboard?.writeText(text);
+      const btn = document.querySelector('.copy-btn');
+      btn.textContent = 'Copied!';
+      setTimeout(() => { btn.textContent = 'Copy'; }, 1600);
+    }
+  </script>
+</body>
+</html>

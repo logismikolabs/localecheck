@@ -1,0 +1,17 @@
+# localecheck
+
+> Internationalisation QA for translation catalogs: missing and extra keys, placeholder mismatches, untranslated strings, source key usage, and pseudo-localisation.
+
+- Repository: https://github.com/logismikolabs/localecheck
+- Documentation: https://logismikolabs.github.io/localecheck/
+- Releases: https://github.com/logismikolabs/localecheck/releases
+- Maintainer: Logismiko Labs (https://logismikolabs.github.io/)
+
+## Install
+
+npm install https://github.com/logismikolabs/localecheck/releases/download/v0.1.0/localecheck-0.1.0.tgz
+
+## Quick CLI Usage
+
+npx localecheck check --locales ./locales --base en --report localecheck-report.md
+npx localecheck pseudo --locales ./locales --base en --out ./locales/pseudo.json
