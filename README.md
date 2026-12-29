@@ -138,6 +138,7 @@ Exports: `flattenLocale`, `unflattenLocale`, `sortNestedKeys`, `extractPlacehold
 
 - [Documentation site](https://logismikolabs.github.io/localecheck/): features, workflow, and quick start.
 - [Logismiko Labs](https://github.com/logismikolabs): the other open-source tools and standards from this studio.
+- Need help fixing what these checks find? See [Logismiko Labs services](https://logismikolabs.com/#services).
 - Writing: [all engineering notes](https://logismikolabs.com/writing/), including the web application practice behind this tool.
 
 ## Development
